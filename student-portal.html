@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Portal | AM University - University Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <img src="images/logo.jpg" alt="AM University logo" width="80" height="80">
+    <h1>AM University</h1>
+    <p><em>Student Academic Management Portal</em></p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="modules.html">Modules</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="gallery.html">Photo Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><button onclick="logout()" class="btn btn-sm btn-danger" style="margin-left: 10px;">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 2px solid #003366; padding-bottom: 10px; margin-bottom: 15px;">
+      <div>
+        <h2 style="border-bottom: none; margin: 0;" id="student-name">Loading Student Profile...</h2>
+        <p style="margin: 4px 0 0 0; color: #555;" id="student-meta">Roll No: -- | Program: -- | Semester: IT-7B</p>
+      </div>
+      <div>
+        <span class="badge badge-approved">Active Enrolment</span>
+      </div>
+    </div>
+
+    <div id="portal-alert" style="display: none;"></div>
+
+    <!-- Academic KPI Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <h4>Cumulative GPA</h4>
+        <div class="kpi-value" id="kpi-cgpa">--</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Scale: 4.00</p>
+      </div>
+      <div class="kpi-card">
+        <h4>Overall Attendance</h4>
+        <div class="kpi-value" id="kpi-attendance" style="color: #27ae60;">--%</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Requirement: 75%+</p>
+      </div>
+      <div class="kpi-card">
+        <h4>Registered Credits</h4>
+        <div class="kpi-value" id="kpi-credits">--</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Fall Semester</p>
+      </div>
+      <div class="kpi-card">
+        <h4>Enrolled Courses</h4>
+        <div class="kpi-value" id="kpi-courses">--</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Active Subjects</p>
+      </div>
+    </div>
+
+    <!-- Enrolled Courses & Attendance -->
+    <h3>Enrolled Courses & Academic Standing</h3>
+    <table>
+      <caption>Semester course details and attendance percentage</caption>
+      <thead>
+        <tr>
+          <th>Course Code</th>
+          <th>Course Title</th>
+          <th>Credits</th>
+          <th>Attendance</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody id="courses-tbody">
+        <tr>
+          <td colspan="5" style="text-align: center; color: #888;">Fetching enrolled courses from database...</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Fee Management Section -->
+    <h3>Semester Fee Vouchers & Payments</h3>
+    <p>View your semester fee challans and simulate online card/bank payments directly from your student portal.</p>
+    <table>
+      <caption>Tuition fee vouchers and status</caption>
+      <thead>
+        <tr>
+          <th>Challan No.</th>
+          <th>Semester</th>
+          <th>Amount (PKR)</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="vouchers-tbody">
+        <tr>
+          <td colspan="6" style="text-align: center; color: #888;">Fetching fee voucher records...</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+
+  <hr>
+  <footer>
+    <p><a href="sitemap.html">Site Map</a> | <a href="contact.html">Contact Us</a> | <a href="portal-login.html">Portal</a></p>
+    <p><small>&copy; 2026 AM University Management System. Full-Stack Web Engineering Project.</small></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    let currentStudent = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const stored = localStorage.getItem('amu_current_user');
+      if (stored) {
+        try {
+          currentStudent = JSON.parse(stored);
+        } catch (e) {}
+      }
+
+      const userId = currentStudent ? currentStudent.id : 2; // fallback to Ahmad Riaz (ID 2)
+      loadStudentData(userId);
+    });
+
+    async function loadStudentData(userId) {
+      const alertBox = document.getElementById('portal-alert');
+      try {
+        const res = await API.getStudentData(userId);
+        if (res.success) {
+          const s = res.student;
+          const sum = res.summary;
+
+          document.getElementById('student-name').textContent = s.name;
+          document.getElementById('student-meta').textContent = `Roll No: ${s.roll_number || 'INFT231101090'} | Department: ${s.department || 'Information Technology'} | Email: ${s.email}`;
+          
+          document.getElementById('kpi-cgpa').textContent = sum.cgpa.toFixed(2);
+          document.getElementById('kpi-attendance').textContent = `${sum.attendance_percentage}%`;
+          document.getElementById('kpi-credits').textContent = sum.credit_hours;
+          document.getElementById('kpi-courses').textContent = sum.total_courses;
+
+          // Render courses
+          const cTbody = document.getElementById('courses-tbody');
+          cTbody.innerHTML = '';
+          if (res.courses && res.courses.length > 0) {
+            res.courses.forEach(c => {
+              const tr = document.createElement('tr');
+              tr.innerHTML = `
+                <td><strong>${c.course_code}</strong></td>
+                <td>${c.course_title}</td>
+                <td>${c.credit_hours} Cr</td>
+                <td>
+                  <span class="badge ${c.attendance_percentage >= 85 ? 'badge-approved' : 'badge-pending'}">
+                    ${c.attendance_percentage}%
+                  </span>
+                </td>
+                <td><strong>${c.grade}</strong></td>
+              `;
+              cTbody.appendChild(tr);
+            });
+          } else {
+            cTbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No courses enrolled yet.</td></tr>';
+          }
+
+          // Render Fee Vouchers
+          renderVouchers(res.vouchers);
+        }
+      } catch (err) {
+        alertBox.className = 'alert-box alert-danger';
+        alertBox.textContent = 'Error loading student records from API: ' + err.message;
+        alertBox.style.display = 'block';
+      }
+    }
+
+    function renderVouchers(vouchers) {
+      const vTbody = document.getElementById('vouchers-tbody');
+      vTbody.innerHTML = '';
+      if (vouchers && vouchers.length > 0) {
+        vouchers.forEach(v => {
+          const tr = document.createElement('tr');
+          const isPaid = (v.status === 'Paid');
+          tr.innerHTML = `
+            <td><code>${v.challan_no}</code></td>
+            <td>${v.semester}</td>
+            <td>Rs. ${parseFloat(v.amount).toLocaleString()}</td>
+            <td>${v.due_date}</td>
+            <td>
+              <span class="badge ${isPaid ? 'badge-paid' : 'badge-unpaid'}">${v.status}</span>
+            </td>
+            <td>
+              ${isPaid 
+                ? '<button class="btn btn-sm btn-secondary" onclick="alert(\'Challan receipt already paid.\')">Print Receipt</button>' 
+                : `<button class="btn btn-sm btn-success" onclick="payVoucherOnline(${v.id}, '${v.challan_no}')">💳 Pay Online</button>`
+              }
+            </td>
+          `;
+          vTbody.appendChild(tr);
+        });
+      } else {
+        vTbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No fee vouchers found.</td></tr>';
+      }
+    }
+
+    async function payVoucherOnline(voucherId, challanNo) {
+      if (!confirm(`Confirm online fee payment for Challan #${challanNo}?`)) {
+        return;
+      }
+
+      try {
+        const res = await API.payFee(voucherId);
+        if (res.success) {
+          alert('✅ Payment Successful! ' + res.message);
+          const userId = currentStudent ? currentStudent.id : 2;
+          loadStudentData(userId);
+        }
+      } catch (err) {
+        alert('❌ Payment failed: ' + err.message);
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('amu_current_user');
+      window.location.href = 'portal-login.html';
+    }
+  </script>
+</body>
+</html>

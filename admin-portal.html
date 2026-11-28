@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | AM University - University Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <img src="images/logo.jpg" alt="AM University logo" width="80" height="80">
+    <h1>AM University</h1>
+    <p><em>Executive Administration & Management Console</em></p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="modules.html">Modules</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="gallery.html">Photo Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><button onclick="logout()" class="btn btn-sm btn-danger" style="margin-left: 10px;">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+
+  <main style="max-width: 1050px;">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #003366; padding-bottom: 10px; margin-bottom: 20px;">
+      <div>
+        <h2 style="border-bottom: none; margin: 0;">Institutional Administration Dashboard</h2>
+        <p style="margin: 4px 0 0 0; color: #555;">Live System Controls, Admissions Verification & Academic Publications</p>
+      </div>
+      <div>
+        <span class="badge badge-approved" style="background-color: #003366; color: #fff;">Super Admin</span>
+      </div>
+    </div>
+
+    <div id="admin-alert" style="display: none;"></div>
+
+    <!-- KPI Summary Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <h4>Total Applications</h4>
+        <div class="kpi-value" id="stat-total-apps">--</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">All Programs</p>
+      </div>
+      <div class="kpi-card">
+        <h4>Pending Review</h4>
+        <div class="kpi-value" id="stat-pending-apps" style="color: #d68910;">--</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Requires Action</p>
+      </div>
+      <div class="kpi-card">
+        <h4>Approved Admissions</h4>
+        <div class="kpi-value" id="stat-approved-apps" style="color: #27ae60;">--</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Enrolled</p>
+      </div>
+      <div class="kpi-card">
+        <h4>Active Students</h4>
+        <div class="kpi-value" id="stat-students">--</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Portal Users</p>
+      </div>
+    </div>
+
+    <!-- Section 1: Admission Applications Management -->
+    <h3>1. Manage Admission Applications</h3>
+    <p>Verify candidate academic records and accept or reject candidate applications in real-time:</p>
+    <table>
+      <caption>Candidate applications and admissions status</caption>
+      <thead>
+        <tr>
+          <th>Tracking ID</th>
+          <th>Candidate Name</th>
+          <th>Program</th>
+          <th>CNIC</th>
+          <th>Academic Marks</th>
+          <th>Status</th>
+          <th>Decision Action</th>
+        </tr>
+      </thead>
+      <tbody id="admin-admissions-tbody">
+        <tr>
+          <td colspan="7" style="text-align: center; color: #888;">Loading admissions from database...</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Section 2: Post New Announcement to Homepage -->
+    <div style="background: #fafafa; border: 1px solid #dcdcdc; border-radius: 6px; padding: 20px; margin: 30px 0;">
+      <h3 style="margin-top: 0;">2. Publish Official Announcement / Circular</h3>
+      <p>Notices published here automatically update on the main university home page (index.html):</p>
+      
+      <form id="announcement-form" onsubmit="postAnnouncement(event)">
+        <p>
+          <label for="ann-title">Announcement Title *</label><br>
+          <input type="text" id="ann-title" placeholder="e.g. Spring Semester Registration Schedule" required style="width: 100%; max-width: 500px;">
+        </p>
+
+        <p>
+          <label for="ann-category">Category</label><br>
+          <select id="ann-category" style="width: 100%; max-width: 250px;">
+            <option value="Admissions">Admissions</option>
+            <option value="Academic">Academic</option>
+            <option value="Exams">Exams</option>
+            <option value="Library">Library</option>
+            <option value="General" selected>General Notice</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="ann-details">Notice Details *</label><br>
+          <textarea id="ann-details" rows="3" placeholder="Provide full details and instructions for students..." required style="width: 100%;"></textarea>
+        </p>
+
+        <button type="submit" id="btn-post-ann" class="btn btn-primary">📢 Publish to Home Page</button>
+      </form>
+    </div>
+
+    <!-- Section 3: User Feedback & Inquiries Feed -->
+    <h3>3. Incoming Inquiries & Student Feedback</h3>
+    <table>
+      <caption>Submissions received via Contact and Reviews Form</caption>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Name & Email</th>
+          <th>Phone</th>
+          <th>Education / Profession</th>
+          <th>Comments & Review</th>
+          <th>Rating</th>
+        </tr>
+      </thead>
+      <tbody id="admin-reviews-tbody">
+        <tr>
+          <td colspan="6" style="text-align: center; color: #888;">Loading messages...</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+
+  <hr>
+  <footer>
+    <p><a href="sitemap.html">Site Map</a> | <a href="contact.html">Contact Us</a> | <a href="portal-login.html">Portal</a></p>
+    <p><small>&copy; 2026 AM University Management System. Full-Stack Web Engineering Project.</small></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStats();
+      loadAdmissions();
+      loadInquiries();
+    });
+
+    async function loadStats() {
+      try {
+        const res = await API.getAdminStats();
+        if (res.success && res.stats) {
+          const st = res.stats;
+          document.getElementById('stat-total-apps').textContent = st.total_applications;
+          document.getElementById('stat-pending-apps').textContent = st.pending_applications;
+          document.getElementById('stat-approved-apps').textContent = st.approved_applications;
+          document.getElementById('stat-students').textContent = st.total_students;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function loadAdmissions() {
+      const tbody = document.getElementById('admin-admissions-tbody');
+      try {
+        const res = await API.getAllAdmissions();
+        tbody.innerHTML = '';
+        if (res.success && res.data && res.data.length > 0) {
+          res.data.forEach(app => {
+            const tr = document.createElement('tr');
+            let badgeClass = 'badge-pending';
+            if (app.status === 'Approved') badgeClass = 'badge-approved';
+            if (app.status === 'Rejected') badgeClass = 'badge-rejected';
+
+            tr.innerHTML = `
+              <td><code>${app.tracking_id}</code></td>
+              <td><strong>${app.full_name}</strong><br><small>${app.email}</small></td>
+              <td>${app.program}</td>
+              <td>${app.cnic}</td>
+              <td><small>Matric: ${app.matric_marks}<br>Inter: ${app.inter_marks}</small></td>
+              <td><span class="badge ${badgeClass}">${app.status}</span></td>
+              <td>
+                <button class="btn btn-sm btn-success" onclick="updateAppStatus(${app.id}, 'Approved')">✓ Accept</button>
+                <button class="btn btn-sm btn-danger" onclick="updateAppStatus(${app.id}, 'Rejected')">✗ Reject</button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } else {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No admission applications found.</td></tr>';
+        }
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: red;">Failed to load applications: ${err.message}</td></tr>`;
+      }
+    }
+
+    async function updateAppStatus(id, newStatus) {
+      if (!confirm(`Are you sure you want to change status to "${newStatus}"?`)) {
+        return;
+      }
+
+      try {
+        const res = await API.updateAdmissionStatus(id, newStatus, `Decision recorded by Admissions Office on ${new Date().toLocaleDateString()}.`);
+        if (res.success) {
+          alert(`Application status updated to ${newStatus}.`);
+          loadAdmissions();
+          loadStats();
+        }
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    async function postAnnouncement(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-post-ann');
+      const title = document.getElementById('ann-title').value.trim();
+      const category = document.getElementById('ann-category').value;
+      const details = document.getElementById('ann-details').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Publishing...';
+
+      try {
+        const res = await API.createAnnouncement({
+          title,
+          category,
+          date_text: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+          details
+        });
+
+        if (res.success) {
+          alert('✅ Announcement published successfully! It will now appear on the Home Page.');
+          document.getElementById('announcement-form').reset();
+        }
+      } catch (err) {
+        alert('❌ Failed to publish: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📢 Publish to Home Page';
+      }
+    }
+
+    async function loadInquiries() {
+      const tbody = document.getElementById('admin-reviews-tbody');
+      try {
+        const res = await API.getReviews(true);
+        tbody.innerHTML = '';
+        if (res.success && res.data && res.data.length > 0) {
+          res.data.forEach(r => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><small>${r.created_at ? r.created_at.substring(0,10) : 'Recent'}</small></td>
+              <td><strong>${r.name}</strong><br><small>${r.email}</small></td>
+              <td>${r.phone || '--'}</td>
+              <td><small>${r.education || ''} / ${r.profession || 'N/A'}</small></td>
+              <td>${r.comments}</td>
+              <td style="color: #f39c12;">${'★'.repeat(r.rating || 5)}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } else {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No messages received yet.</td></tr>';
+        }
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: red;">Failed to load messages: ${err.message}</td></tr>`;
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('amu_current_user');
+      window.location.href = 'portal-login.html';
+    }
+  </script>
+</body>
+</html>

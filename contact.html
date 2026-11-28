@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Contact AM University and leave a review.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | AM University - University Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <img src="images/logo.jpg" alt="AM University logo" width="80" height="80">
+    <h1>AM University</h1>
+    <p><em>University Management System</em></p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="modules.html">Modules</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="gallery.html">Photo Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="portal-login.html" class="nav-portal-btn">Portal Login</a></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+
+    <h2>Contact Us / Review</h2>
+    <p>We value your thoughts, questions, and feedback. Fields marked * are required.</p>
+
+    <address>
+      AM University Management System<br>
+      Main Campus, Lahore, Pakistan<br>
+      Email: <a href="mailto:info@amuniversity.edu.pk">info@amuniversity.edu.pk</a><br>
+      Phone: 0300-0000000
+    </address>
+
+    <div id="contact-alert" style="display: none;"></div>
+
+    <form id="contact-review-form" onsubmit="submitReview(event)">
+
+      <fieldset>
+        <legend>Personal Information</legend>
+        <p><label for="name">Name *</label><br>
+          <input type="text" id="name" name="name" required>
+        </p>
+        <p><label for="email">Email *</label><br>
+          <input type="email" id="email" name="email" required>
+        </p>
+        <p><label for="age">Age</label><br>
+          <input type="number" id="age" name="age" min="10" max="99">
+        </p>
+        <p><label for="phone">Contact No.</label><br>
+          <input type="tel" id="phone" name="phone" placeholder="0300-0000000">
+        </p>
+        <p><label for="education">Education</label><br>
+          <select id="education" name="education">
+            <option value="">-- Select --</option>
+            <option value="matric">Matric</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="bachelors">Bachelor's</option>
+            <option value="masters">Master's</option>
+            <option value="other">Other</option>
+          </select>
+        </p>
+        <p><label for="profession">Profession</label><br>
+          <input type="text" id="profession" name="profession">
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>How did you hear about us?</legend>
+        <p><input type="radio" id="hear-friend" name="hear" value="friend"> <label for="hear-friend">Friend or family</label></p>
+        <p><input type="radio" id="hear-social" name="hear" value="social"> <label for="hear-social">Social media</label></p>
+        <p><input type="radio" id="hear-search" name="hear" value="search"> <label for="hear-search">Search engine</label></p>
+        <p><input type="radio" id="hear-other" name="hear" value="other"> <label for="hear-other">Other</label></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Would you visit again?</legend>
+        <p><input type="radio" id="visit-yes" name="visit" value="yes" checked> <label for="visit-yes">Yes</label>
+          <input type="radio" id="visit-maybe" name="visit" value="maybe"> <label for="visit-maybe">Maybe</label>
+          <input type="radio" id="visit-no" name="visit" value="no"> <label for="visit-no">No</label>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your Comments &amp; Review</legend>
+        <p><label for="comment">Comment *</label><br>
+          <textarea id="comment" name="comment" rows="6" cols="50" required></textarea>
+        </p>
+        <p>
+          <label for="rating">Rating: </label>
+          <select id="rating" name="rating" style="width: auto; max-width: 150px;">
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+            <option value="2">★★☆☆☆ (2/5)</option>
+            <option value="1">★☆☆☆☆ (1/5)</option>
+          </select>
+        </p>
+        <p><input type="checkbox" id="updates" name="updates" value="yes">
+          <label for="updates">Sign me up for email updates</label>
+        </p>
+      </fieldset>
+
+      <p>
+        <input type="submit" id="btn-submit-review" value="Submit Feedback"> 
+        <input type="reset" value="Clear">
+      </p>
+    </form>
+
+    <!-- Dynamic Reviews & Testimonials Section -->
+    <div style="margin-top: 40px; border-top: 2px solid #003366; padding-top: 20px;">
+      <h3>Recent Student &amp; Visitor Reviews</h3>
+      <p>Here is what our students, parents, and prospective applicants have to say:</p>
+      
+      <div id="reviews-container" class="reviews-grid">
+        <div style="color: #888;">Loading reviews from database...</div>
+      </div>
+    </div>
+
+  </main>
+
+  <hr>
+  <footer>
+    <p><a href="sitemap.html">Site Map</a> | <a href="contact.html">Contact Us</a> | <a href="portal-login.html">Portal Login</a></p>
+    <p><small>&copy; 2026 AM University Management System. Full-Stack Web Engineering Project.</small></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', loadPublishedReviews);
+
+    async function loadPublishedReviews() {
+      const container = document.getElementById('reviews-container');
+      try {
+        const res = await API.getReviews(false);
+        if (res.success && res.data && res.data.length > 0) {
+          container.innerHTML = '';
+          res.data.forEach(r => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+              <div class="review-header">
+                <span class="reviewer-name">${r.name}</span>
+                <span class="stars">${'★'.repeat(r.rating || 5)}</span>
+              </div>
+              <div class="review-role">${r.profession || 'Student / Visitor'}</div>
+              <div class="review-body">"${r.comments}"</div>
+            `;
+            container.appendChild(card);
+          });
+        } else {
+          container.innerHTML = '<p>No reviews published yet. Be the first to leave a review!</p>';
+        }
+      } catch (e) {
+        container.innerHTML = '<p style="color: #666;">Reviews temporarily offline.</p>';
+      }
+    }
+
+    async function submitReview(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-review');
+      const alertBox = document.getElementById('contact-alert');
+      alertBox.style.display = 'none';
+
+      const formData = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        age: document.getElementById('age').value,
+        phone: document.getElementById('phone').value.trim(),
+        education: document.getElementById('education').value,
+        profession: document.getElementById('profession').value.trim(),
+        hear: document.querySelector('input[name="hear"]:checked')?.value || '',
+        visit: document.querySelector('input[name="visit"]:checked')?.value || 'yes',
+        comment: document.getElementById('comment').value.trim(),
+        rating: document.getElementById('rating').value,
+        updates: document.getElementById('updates').checked ? 'yes' : 'no'
+      };
+
+      btn.disabled = true;
+      btn.value = 'Submitting...';
+
+      try {
+        const res = await API.submitContact(formData);
+        if (res.success) {
+          alertBox.className = 'alert-box alert-success';
+          alertBox.textContent = '🎉 ' + (res.message || 'Feedback submitted successfully! Thank you for your review.');
+          alertBox.style.display = 'block';
+          document.getElementById('contact-review-form').reset();
+          loadPublishedReviews();
+        }
+      } catch (err) {
+        alertBox.className = 'alert-box alert-danger';
+        alertBox.textContent = '❌ Submission Error: ' + err.message;
+        alertBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.value = 'Submit Feedback';
+      }
+    }
+  </script>
+</body>
+</html>

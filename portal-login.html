@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Login | AM University - University Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <img src="images/logo.jpg" alt="AM University logo" width="80" height="80">
+    <h1>AM University</h1>
+    <p><em>University Management System - Official Portal</em></p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="modules.html">Modules</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="gallery.html">Photo Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="portal-login.html" class="nav-portal-btn">Portal Login</a></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+
+  <main style="max-width: 580px;">
+
+    <h2>University Portal Login</h2>
+    <p>Sign in to access your student records, fees, examination grades, or administrative management controls.</p>
+
+    <div id="login-alert" style="display: none;"></div>
+
+    <form id="portal-login-form" onsubmit="handleLogin(event)">
+      <fieldset>
+        <legend>Portal Authentication</legend>
+        
+        <p>
+          <label for="login-email">Official University Email *</label><br>
+          <input type="email" id="login-email" name="email" placeholder="e.g. inft231101090@amuniversity.edu.pk" required style="max-width: 100%;">
+        </p>
+
+        <p>
+          <label for="login-password">Password *</label><br>
+          <input type="password" id="login-password" name="password" placeholder="Enter password" required style="width: 100%; max-width: 100%; padding: 8px 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 3px; font-size: 14px;">
+        </p>
+
+        <p style="margin-top: 15px;">
+          <button type="submit" id="btn-submit-login" class="btn btn-primary" style="width: 100%;">Sign In to Portal</button>
+        </p>
+      </fieldset>
+    </form>
+
+    <div style="background: #f7f9fb; border: 1px dashed #003366; border-radius: 6px; padding: 15px; margin-top: 20px;">
+      <h3 style="margin-top: 0; font-size: 15px; color: #003366;">⚡ Quick Demo Login Credentials:</h3>
+      <p style="font-size: 13px; margin-bottom: 8px;">Click any button below to auto-fill credentials for quick evaluation:</p>
+      
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-sm btn-primary" onclick="quickFill('inft231101090@amuniversity.edu.pk', 'student123')">
+          👤 Student (Ahmad Riaz)
+        </button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="quickFill('inft231101101@amuniversity.edu.pk', 'student123')">
+          👤 Student (Rana Asad)
+        </button>
+        <button type="button" class="btn btn-sm btn-success" onclick="quickFill('admin@amuniversity.edu.pk', 'admin123')">
+          🛡️ Administrator
+        </button>
+      </div>
+    </div>
+
+    <!-- API Connection Settings Modal/Box -->
+    <details style="margin-top: 20px; font-size: 13px; color: #666; cursor: pointer;">
+      <summary>⚙️ Backend API Endpoint Settings (Local / AWS)</summary>
+      <div style="padding: 10px; background: #fff; border: 1px solid #ddd; margin-top: 8px; border-radius: 4px;">
+        <label for="custom-api-input">API Base URL:</label>
+        <input type="text" id="custom-api-input" placeholder="http://localhost:8000/api" style="width: 100%; margin: 6px 0;">
+        <div style="display: flex; gap: 8px; margin-top: 5px;">
+          <button type="button" class="btn btn-sm btn-primary" onclick="saveApiUrl()">Save URL</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="resetApiUrl()">Reset to Default</button>
+        </div>
+      </div>
+    </details>
+
+  </main>
+
+  <hr>
+  <footer>
+    <p><a href="sitemap.html">Site Map</a> | <a href="contact.html">Contact Us</a> | <a href="portal-login.html">Portal Login</a></p>
+    <p><small>&copy; 2026 AM University Management System. Full-Stack Web Engineering Project.</small></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    // Init API settings input
+    document.getElementById('custom-api-input').value = API_CONFIG.baseUrl;
+
+    function saveApiUrl() {
+      const val = document.getElementById('custom-api-input').value.trim();
+      API_CONFIG.setCustomApiUrl(val);
+      alert('API Base URL updated to: ' + API_CONFIG.baseUrl);
+    }
+
+    function resetApiUrl() {
+      API_CONFIG.setCustomApiUrl(null);
+      document.getElementById('custom-api-input').value = API_CONFIG.baseUrl;
+      alert('Reset to default API: ' + API_CONFIG.baseUrl);
+    }
+
+    function quickFill(email, pass) {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = pass;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('login-alert');
+      const submitBtn = document.getElementById('btn-submit-login');
+      alertBox.style.display = 'none';
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Authenticating...';
+
+      try {
+        const res = await API.login(email, password);
+        if (res.success && res.user) {
+          // Store user session
+          localStorage.setItem('amu_current_user', JSON.stringify(res.user));
+
+          alertBox.className = 'alert-box alert-success';
+          alertBox.textContent = `Welcome back, ${res.user.name}! Redirecting to your dashboard...`;
+          alertBox.style.display = 'block';
+
+          setTimeout(() => {
+            if (res.user.role === 'admin') {
+              window.location.href = 'admin-portal.html';
+            } else {
+              window.location.href = 'student-portal.html';
+            }
+          }, 800);
+        } else {
+          throw new Error(res.message || 'Login failed.');
+        }
+      } catch (err) {
+        alertBox.className = 'alert-box alert-danger';
+        alertBox.textContent = err.message || 'Unable to connect to backend API. Please make sure the PHP backend server is running.';
+        alertBox.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign In to Portal';
+      }
+    }
+  </script>
+</body>
+</html>

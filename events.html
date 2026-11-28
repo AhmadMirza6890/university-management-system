@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Upcoming and past events of the University Management System.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events | AM University - University Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <img src="images/logo.jpg" alt="AM University logo" width="80" height="80">
+    <h1>AM University</h1>
+    <p><em>University Management System</em></p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="modules.html">Modules</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="gallery.html">Photo Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="portal-login.html" class="nav-portal-btn">Portal Login</a></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+
+    <h2>University Events &amp; Workshops</h2>
+    <p>Explore institutional academic conferences, workshops, orientation ceremonies, and open houses. You can register/RSVP for upcoming sessions online.</p>
+
+    <div id="rsvp-global-alert" style="display: none;"></div>
+
+    <div id="events-list-container">
+      <h3>Upcoming Events</h3>
+      <article>
+        <h3>Student Portal Launch</h3>
+        <p><strong>Date:</strong> 20 November 2026 | <strong>Status:</strong> <span class="badge badge-upcoming">Upcoming</span> | <strong>Registered Attendees:</strong> <span id="rsvp-count-1">42</span></p>
+        <img src="images/event1.jpg" alt="Portal launch event" width="600" height="400">
+        <p>Official launch of the UniManage student portal. Students will receive their logins and a short demonstration.</p>
+        <button class="btn btn-primary" onclick="openRsvpModal(1, 'Student Portal Launch')">🎟️ Reserve Seat / RSVP</button>
+      </article>
+
+      <article>
+        <h3>Admissions Open House</h3>
+        <p><strong>Date:</strong> 10 December 2026 | <strong>Status:</strong> <span class="badge badge-upcoming">Upcoming</span> | <strong>Registered Attendees:</strong> <span id="rsvp-count-2">18</span></p>
+        <img src="images/event2.jpg" alt="Open house event" width="600" height="400">
+        <p>Prospective students and parents can tour the campus and meet the admissions team.</p>
+        <button class="btn btn-primary" onclick="openRsvpModal(2, 'Admissions Open House')">🎟️ Reserve Seat / RSVP</button>
+      </article>
+
+      <h3>Past Events</h3>
+      <article>
+        <h3>Orientation Day</h3>
+        <p><strong>Date:</strong> 15 September 2026 | <strong>Status:</strong> <span class="badge badge-completed">Completed</span></p>
+        <img src="images/event3.jpg" alt="Orientation day" width="600" height="400">
+        <p>New students were introduced to the campus, the departments and the online system.</p>
+      </article>
+
+      <article>
+        <h3>Faculty Training Workshop</h3>
+        <p><strong>Date:</strong> 2 October 2026 | <strong>Status:</strong> <span class="badge badge-completed">Completed</span></p>
+        <img src="images/event4.jpg" alt="Faculty workshop" width="600" height="400">
+        <p>Teachers learned how to mark attendance and enter marks in the system.</p>
+      </article>
+    </div>
+
+    <p style="margin-top: 25px;">See more pictures in the <a href="gallery.html">photo gallery</a>.</p>
+
+    <!-- RSVP Modal Popup -->
+    <div id="rsvp-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-event-title" style="margin: 0; color: #003366;">Reserve Your Seat</h3>
+          <span class="modal-close" onclick="closeRsvpModal()">&times;</span>
+        </div>
+        <form id="rsvp-form" onsubmit="submitRsvp(event)">
+          <input type="hidden" id="rsvp-event-id">
+          <p>
+            <label for="rsvp-name">Your Full Name *</label><br>
+            <input type="text" id="rsvp-name" required style="width: 100%;">
+          </p>
+          <p>
+            <label for="rsvp-email">Email Address *</label><br>
+            <input type="email" id="rsvp-email" required style="width: 100%;">
+          </p>
+          <p style="margin-top: 15px;">
+            <button type="submit" id="btn-submit-rsvp" class="btn btn-success" style="width: 100%;">Confirm RSVP Registration</button>
+          </p>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <hr>
+  <footer>
+    <p><a href="sitemap.html">Site Map</a> | <a href="contact.html">Contact Us</a> | <a href="portal-login.html">Portal Login</a></p>
+    <p><small>&copy; 2026 AM University Management System. Full-Stack Web Engineering Project.</small></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    function openRsvpModal(eventId, title) {
+      document.getElementById('rsvp-event-id').value = eventId;
+      document.getElementById('modal-event-title').textContent = 'RSVP: ' + title;
+      document.getElementById('rsvp-modal').style.display = 'flex';
+    }
+
+    function closeRsvpModal() {
+      document.getElementById('rsvp-modal').style.display = 'none';
+      document.getElementById('rsvp-form').reset();
+    }
+
+    async function submitRsvp(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-rsvp');
+      const eventId = document.getElementById('rsvp-event-id').value;
+      const name = document.getElementById('rsvp-name').value.trim();
+      const email = document.getElementById('rsvp-email').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Registering...';
+
+      try {
+        const res = await API.rsvpEvent(eventId, name, email);
+        if (res.success) {
+          closeRsvpModal();
+          const alertBox = document.getElementById('rsvp-global-alert');
+          alertBox.className = 'alert-box alert-success';
+          alertBox.textContent = `🎉 Success, ${name}! Your seat reservation is confirmed.`;
+          alertBox.style.display = 'block';
+
+          // Update count in UI if exists
+          const countEl = document.getElementById(`rsvp-count-${eventId}`);
+          if (countEl && res.event) {
+            countEl.textContent = res.event.rsvp_count;
+          }
+        }
+      } catch (err) {
+        alert('RSVP error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Confirm RSVP Registration';
+      }
+    }
+  </script>
+</body>
+</html>

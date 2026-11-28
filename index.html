@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="AM University Management System - Official Portal.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | AM University - University Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <img src="images/logo.jpg" alt="AM University logo" width="80" height="80">
+    <h1>AM University</h1>
+    <p><em>University Management System</em></p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="modules.html">Modules</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="gallery.html">Photo Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="portal-login.html" class="nav-portal-btn">Portal Login</a></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+
+    <h2>Welcome to AM University</h2>
+    <p>AM University Management System is an online portal developed to manage academic programmes, student admissions, examinations, departments and campus activities on a single unified platform.</p>
+
+    <!-- Campus Stat Highlights -->
+    <div class="kpi-grid" style="margin: 15px 0 25px 0;">
+      <div class="kpi-card">
+        <h4>Degree Programmes</h4>
+        <div class="kpi-value">5+</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Undergraduate &amp; BBA</p>
+      </div>
+      <div class="kpi-card">
+        <h4>Enrolled Students</h4>
+        <div class="kpi-value">1,250+</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Active Campus Learners</p>
+      </div>
+      <div class="kpi-card">
+        <h4>Qualified Faculty</h4>
+        <div class="kpi-value">85+</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Professors &amp; Researchers</p>
+      </div>
+      <div class="kpi-card">
+        <h4>Portal System</h4>
+        <div class="kpi-value" style="color: #27ae60;">24/7</div>
+        <p style="font-size: 12px; color: #777; margin: 0;">Online Management</p>
+      </div>
+    </div>
+
+    <figure class="home-banner">
+      <img src="images/gate.jpg" alt="University main gate" width="600" height="400">
+      <figcaption>Main Campus Gate - AM University</figcaption>
+    </figure>
+
+    <div style="background: #eaf1f7; border-left: 4px solid #003366; padding: 15px 20px; margin: 20px 0; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <div>
+        <h3 style="margin: 0; color: #003366;">Fall Admissions 2026 Are Now Open!</h3>
+        <p style="margin: 4px 0 0 0;">Apply online in under 5 minutes and track your merit status in real-time.</p>
+      </div>
+      <div>
+        <a href="admissions.html" class="btn btn-primary">Apply Online Now &rarr;</a>
+      </div>
+    </div>
+
+    <h3>Key Sections</h3>
+    <ul>
+      <li><strong>Online Admissions:</strong> Applications are now open for all undergraduate programmes. Visit the <a href="admissions.html">Admissions</a> page for dates, online form and fee structure.</li>
+      <li><strong>Academic Departments:</strong> Browse programmes in Computer Science, IT, Software Engineering, Business and Electrical Engineering on the <a href="departments.html">Departments</a> page.</li>
+      <li><strong>System Modules:</strong> Read about our student, faculty, library and exam modules on the <a href="modules.html">Modules</a> page.</li>
+      <li><strong>Campus Gallery:</strong> View our campus library, computer labs, sports ground and cafeteria in the <a href="gallery.html">Photo Gallery</a>.</li>
+      <li><strong>Student &amp; Faculty Portal:</strong> Access course records, attendance percentages, and fee vouchers on the <a href="portal-login.html">Portal</a>.</li>
+    </ul>
+
+    <!-- Dynamic Announcements Table -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px;">
+      <h3 style="margin: 0;">Latest Announcements &amp; Circulars</h3>
+      <small style="color: #666;">Synced with Central Database</small>
+    </div>
+    
+    <table>
+      <caption>Current notices and updates</caption>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody id="announcements-tbody">
+        <tr>
+          <td>15 Nov 2026</td>
+          <td>Fall Admissions Open</td>
+          <td>Students can submit online forms through the admissions portal.</td>
+        </tr>
+        <tr>
+          <td>20 Nov 2026</td>
+          <td>Portal Demonstration</td>
+          <td>Live demo session scheduled for all newly enrolled students.</td>
+        </tr>
+        <tr>
+          <td>01 Dec 2026</td>
+          <td>Library Books Return</td>
+          <td>Last date to renew or return semester books without fine.</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+
+  <hr>
+  <footer>
+    <p><a href="sitemap.html">Site Map</a> | <a href="contact.html">Contact Us</a> | <a href="portal-login.html">Portal Login</a></p>
+    <p><small>&copy; 2026 AM University Management System. Full-Stack Web Engineering Project.</small></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', loadAnnouncements);
+
+    async function loadAnnouncements() {
+      try {
+        const res = await API.getAnnouncements();
+        if (res.success && res.data && res.data.length > 0) {
+          const tbody = document.getElementById('announcements-tbody');
+          tbody.innerHTML = '';
+          res.data.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${item.date_text}</strong></td>
+              <td>${item.title} <span class="badge badge-upcoming" style="font-size: 10px;">${item.category || 'Notice'}</span></td>
+              <td>${item.details}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (err) {
+        // Fallback to static notices already in HTML
+        console.log('Announcements running in local static mode.');
+      }
+    }
+  </script>
+
+</body>
+</html>

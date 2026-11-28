@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="How to apply, required documents, important dates and fees.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admissions | AM University - University Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <img src="images/logo.jpg" alt="AM University logo" width="80" height="80">
+    <h1>AM University</h1>
+    <p><em>University Management System</em></p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="modules.html">Modules</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="gallery.html">Photo Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="portal-login.html" class="nav-portal-btn">Portal Login</a></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+
+    <h2>Online Admissions Portal</h2>
+    <p>Welcome to the AM University official admission portal. Submit your application online, track your admission status in real-time, and view the fee structure below.</p>
+
+    <!-- Admission Application Status Tracker -->
+    <div class="tracker-box">
+      <h3 style="margin-top: 0; color: #003366;">🔍 Check Admission Application Status</h3>
+      <p style="font-size: 14px; margin-bottom: 8px;">Already applied? Enter your Application Tracking ID (e.g. <code>AMU-2026-7841</code>) or your CNIC / B-Form number:</p>
+      
+      <form class="tracker-form" onsubmit="trackApplication(event)">
+        <input type="text" id="track-input" placeholder="Enter Tracking ID or CNIC (e.g. AMU-2026-XXXX or 35201-...)" required>
+        <button type="submit" id="btn-track" class="btn btn-primary">Track Status</button>
+      </form>
+
+      <div id="tracker-result-area" class="tracker-result" style="display: none;"></div>
+    </div>
+
+    <!-- Interactive Online Admission Application Form -->
+    <div style="background: #fafafa; border: 1px solid #dcdcdc; border-radius: 6px; padding: 25px; margin: 25px 0;">
+      <h3 style="margin-top: 0; color: #003366;">📝 Submit Online Admission Application (Fall 2026)</h3>
+      <p style="font-size: 14px;">Fill in the applicant details below. All fields marked with * are required.</p>
+
+      <div id="admission-form-alert" style="display: none;"></div>
+
+      <form id="online-admission-form" onsubmit="submitAdmissionForm(event)">
+        <fieldset>
+          <legend>Candidate Personal Information</legend>
+
+          <p>
+            <label for="adm-fullname">Full Name *</label><br>
+            <input type="text" id="adm-fullname" placeholder="e.g. Muhammad Ali" required style="width: 100%; max-width: 450px;">
+          </p>
+
+          <p>
+            <label for="adm-email">Email Address *</label><br>
+            <input type="email" id="adm-email" placeholder="e.g. ali@gmail.com" required style="width: 100%; max-width: 450px;">
+          </p>
+
+          <p>
+            <label for="adm-phone">Contact / WhatsApp Number *</label><br>
+            <input type="tel" id="adm-phone" placeholder="e.g. 0300-1234567" required style="width: 100%; max-width: 450px;">
+          </p>
+
+          <p>
+            <label for="adm-cnic">CNIC / B-Form Number *</label><br>
+            <input type="text" id="adm-cnic" placeholder="e.g. 35201-1234567-1" required style="width: 100%; max-width: 450px;">
+          </p>
+
+          <p>
+            <label for="adm-program">Degree Programme Applied For *</label><br>
+            <select id="adm-program" required style="width: 100%; max-width: 450px;">
+              <option value="">-- Select Degree Programme --</option>
+              <option value="BS Computer Science">BS Computer Science (4 Years)</option>
+              <option value="BS Information Technology">BS Information Technology (4 Years)</option>
+              <option value="BS Software Engineering">BS Software Engineering (4 Years)</option>
+              <option value="BBA">BBA - Business Administration (4 Years)</option>
+              <option value="BS Electrical Engineering">BS Electrical Engineering (4 Years)</option>
+            </select>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Academic Qualifications</legend>
+
+          <p>
+            <label for="adm-matric">Matric / O-Levels Marks (Obtained/Total or %) *</label><br>
+            <input type="text" id="adm-matric" placeholder="e.g. 950/1100 (86%)" required style="width: 100%; max-width: 450px;">
+          </p>
+
+          <p>
+            <label for="adm-inter">Intermediate / A-Levels Marks (Obtained/Total or %) *</label><br>
+            <input type="text" id="adm-inter" placeholder="e.g. 890/1100 (81%)" required style="width: 100%; max-width: 450px;">
+          </p>
+
+          <p>
+            <label for="adm-address">Permanent Residential Address</label><br>
+            <textarea id="adm-address" rows="3" placeholder="City, Province, Address..." style="width: 100%;"></textarea>
+          </p>
+        </fieldset>
+
+        <p style="margin-top: 15px;">
+          <button type="submit" id="btn-submit-admission" class="btn btn-primary" style="padding: 10px 24px; font-size: 15px;">
+            🚀 Submit Online Application
+          </button>
+          <input type="reset" value="Reset Form" class="btn btn-secondary">
+        </p>
+      </form>
+    </div>
+
+    <h3>How to Apply</h3>
+    <ol>
+      <li>Fill out and submit the online application form above.</li>
+      <li>Save your unique Tracking ID to track status updates.</li>
+      <li>Upload or present your verified educational credentials.</li>
+      <li>Pay the application processing voucher.</li>
+      <li>Verify merit list placement and confirm your admission seat.</li>
+    </ol>
+
+    <h3>Documents Required</h3>
+    <ul>
+      <li>Matric and Intermediate result cards</li>
+      <li>Copy of candidate CNIC or B-Form</li>
+      <li>Two recent passport-size photographs</li>
+      <li>Domicile certificate</li>
+    </ul>
+
+    <h3>Important Dates</h3>
+    <table>
+      <caption>Admission schedule (sample)</caption>
+      <thead>
+        <tr>
+          <th>Activity</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Applications open</td>
+          <td>1 November 2026</td>
+        </tr>
+        <tr>
+          <td>Last date to apply</td>
+          <td>15 December 2026</td>
+        </tr>
+        <tr>
+          <td>Merit list</td>
+          <td>5 January 2027</td>
+        </tr>
+        <tr>
+          <td>Classes begin</td>
+          <td>1 February 2027</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Fee Structure</h3>
+    <table>
+      <caption>Semester fee (sample amounts)</caption>
+      <thead>
+        <tr>
+          <th>Programme</th>
+          <th>Admission Fee (Rs.)</th>
+          <th>Per Semester (Rs.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>BS Computer Science</td>
+          <td>25,000</td>
+          <td>60,000</td>
+        </tr>
+        <tr>
+          <td>BS Information Technology</td>
+          <td>25,000</td>
+          <td>55,000</td>
+        </tr>
+        <tr>
+          <td>BBA</td>
+          <td>20,000</td>
+          <td>50,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+
+  <hr>
+  <footer>
+    <p><a href="sitemap.html">Site Map</a> | <a href="contact.html">Contact Us</a> | <a href="portal-login.html">Portal Login</a></p>
+    <p><small>&copy; 2026 AM University Management System. Full-Stack Web Engineering Project.</small></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    async function submitAdmissionForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-admission');
+      const alertBox = document.getElementById('admission-form-alert');
+      alertBox.style.display = 'none';
+
+      const payload = {
+        full_name: document.getElementById('adm-fullname').value.trim(),
+        email: document.getElementById('adm-email').value.trim(),
+        phone: document.getElementById('adm-phone').value.trim(),
+        cnic: document.getElementById('adm-cnic').value.trim(),
+        program: document.getElementById('adm-program').value,
+        matric_marks: document.getElementById('adm-matric').value.trim(),
+        inter_marks: document.getElementById('adm-inter').value.trim(),
+        address: document.getElementById('adm-address').value.trim()
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting Application...';
+
+      try {
+        const res = await API.submitAdmission(payload);
+        if (res.success) {
+          alertBox.className = 'alert-box alert-success';
+          alertBox.innerHTML = `
+            <strong>🎉 Application Submitted Successfully!</strong><br>
+            Your Application Tracking ID is: <strong style="font-size: 16px; color: #003366;">${res.tracking_id}</strong><br>
+            Please copy this Tracking ID to check your admission and merit status anytime.
+          `;
+          alertBox.style.display = 'block';
+          document.getElementById('online-admission-form').reset();
+          
+          // Pre-fill tracker input
+          document.getElementById('track-input').value = res.tracking_id;
+        }
+      } catch (err) {
+        alertBox.className = 'alert-box alert-danger';
+        alertBox.textContent = '❌ Submission Error: ' + err.message;
+        alertBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 Submit Online Application';
+      }
+    }
+
+    async function trackApplication(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-track');
+      const input = document.getElementById('track-input').value.trim();
+      const resultArea = document.getElementById('tracker-result-area');
+      resultArea.style.display = 'none';
+
+      btn.disabled = true;
+      btn.textContent = 'Tracking...';
+
+      try {
+        const res = await API.trackAdmission(input);
+        if (res.success && res.data) {
+          const app = res.data;
+          let badgeClass = 'badge-pending';
+          if (app.status === 'Approved') badgeClass = 'badge-approved';
+          if (app.status === 'Rejected') badgeClass = 'badge-rejected';
+
+          resultArea.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <h4 style="margin: 0; color: #003366;">Applicant: ${app.full_name}</h4>
+              <span class="badge ${badgeClass}">${app.status}</span>
+            </div>
+            <p style="margin: 4px 0;"><strong>Tracking ID:</strong> <code>${app.tracking_id}</code></p>
+            <p style="margin: 4px 0;"><strong>Program:</strong> ${app.program}</p>
+            <p style="margin: 4px 0;"><strong>CNIC / B-Form:</strong> ${app.cnic}</p>
+            <p style="margin: 4px 0;"><strong>Academic Marks:</strong> Matric: ${app.matric_marks} | Inter: ${app.inter_marks}</p>
+            <p style="margin: 4px 0; color: #555;"><strong>Office Notes / Remarks:</strong> <em>${app.notes || 'Under review.'}</em></p>
+          `;
+          resultArea.style.display = 'block';
+        }
+      } catch (err) {
+        resultArea.innerHTML = `<span style="color: red;">⚠️ ${err.message || 'No record found. Please verify your Tracking ID.'}</span>`;
+        resultArea.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Track Status';
+      }
+    }
+  </script>
+</body>
+</html>
