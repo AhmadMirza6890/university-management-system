@@ -85,8 +85,8 @@ const API = {
   },
 
   async trackAdmission(identifier) {
-    const param = identifier.includes('-') && identifier.length > 12 ? 'cnic' : 'tracking_id';
-    return this.request(`admissions.php?${param}=${encodeURIComponent(identifier)}`);
+    const trimmed = (identifier || '').trim();
+    return this.request(`admissions.php?tracking_id=${encodeURIComponent(trimmed)}&cnic=${encodeURIComponent(trimmed)}`);
   },
 
   async getAllAdmissions() {
