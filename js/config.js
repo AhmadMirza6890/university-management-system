@@ -1,13 +1,11 @@
 /**
  * AM University Management System - API Configuration
- * Supports Local development (XAMPP / PHP server) and Production (AWS EC2 / Elastic Beanstalk / Lightsail)
+ * Supports Local development (XAMPP / PHP server) and Production (AWS EC2 / Vercel)
  */
 
 const API_CONFIG = {
-  // Automatically choose API endpoint based on environment
   get baseUrl() {
     const customUrl = localStorage.getItem('amu_custom_api_url');
-    // If a valid custom URL exists (and not the placeholder)
     if (customUrl && !customUrl.includes('YOUR_AWS_EC2_IP_OR_DOMAIN')) {
       return customUrl;
     }
@@ -15,13 +13,17 @@ const API_CONFIG = {
     const host = window.location.hostname;
     const protocol = window.location.protocol;
 
-    // 1. Local environment: opened via file:// (double click) or localhost/127.0.0.1
+    // 1. Local development (file:// or localhost)
     if (protocol === 'file:' || !host || host === 'localhost' || host === '127.0.0.1') {
       return 'http://localhost:8000/api';
     }
 
-    // 2. Production (when deployed to Vercel or live web server)
-    // Replace this string with your live AWS EC2 Public IP or API domain
+    // 2. Vercel Production: Use relative /api (Proxied seamlessly by Vercel edge rewrites to AWS EC2)
+    if (host.includes('vercel.app')) {
+      return '/api';
+    }
+
+    // 3. Direct AWS EC2 IP fallback
     return 'http://16.179.136.13/api';
   },
 
