@@ -22,7 +22,7 @@ const API_CONFIG = {
 
     // 2. Production (when deployed to Vercel or live web server)
     // Replace this string with your live AWS EC2 Public IP or API domain
-    return 'http://YOUR_AWS_EC2_IP_OR_DOMAIN/api';
+    return 'http://16.179.136.13/api';
   },
 
   setCustomApiUrl(url) {
