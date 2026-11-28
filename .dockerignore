@@ -1,0 +1,8 @@
+.git
+.gitignore
+*.docx
+*.pdf
+node_modules
+test_backend.php
+create_assignment_doc.py
+run-local.bat
