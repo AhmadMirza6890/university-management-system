@@ -36,6 +36,23 @@ if ($method === 'GET') {
     jsonResponse(['success' => false, 'message' => 'Please provide a tracking_id, cnic or request all.'], 400);
 }
 
+// PUT or POST with action=update_status: Admin approve/reject
+if ($method === 'PUT' || ($method === 'POST' && (($_GET['action'] ?? '') === 'update_status'))) {
+    $input = getJsonInput();
+    $id = $input['id'] ?? null;
+    $status = $input['status'] ?? null;
+    $notes = $input['notes'] ?? '';
+
+    if (!$id || !$status || !in_array($status, ['Pending', 'Approved', 'Rejected'])) {
+        jsonResponse(['success' => false, 'message' => 'Valid application ID and status (Pending/Approved/Rejected) required.'], 400);
+    }
+
+    $stmt = $pdo->prepare("UPDATE admissions SET status = ?, notes = ? WHERE id = ?");
+    $stmt->execute([$status, $notes, $id]);
+
+    jsonResponse(['success' => true, 'message' => "Application status updated to {$status}."]);
+}
+
 // POST: Submit new Admission Form
 if ($method === 'POST') {
     $input = getJsonInput();
@@ -72,23 +89,6 @@ if ($method === 'POST') {
             'status' => 'Pending'
         ]
     ], 201);
-}
-
-// PUT or POST with action=update_status: Admin approve/reject
-if ($method === 'PUT' || ($method === 'POST' && isset($_GET['action']) && $_GET['action'] === 'update_status')) {
-    $input = getJsonInput();
-    $id = $input['id'] ?? null;
-    $status = $input['status'] ?? null;
-    $notes = $input['notes'] ?? '';
-
-    if (!$id || !$status || !in_array($status, ['Pending', 'Approved', 'Rejected'])) {
-        jsonResponse(['success' => false, 'message' => 'Valid application ID and status (Pending/Approved/Rejected) required.'], 400);
-    }
-
-    $stmt = $pdo->prepare("UPDATE admissions SET status = ?, notes = ? WHERE id = ?");
-    $stmt->execute([$status, $notes, $id]);
-
-    jsonResponse(['success' => true, 'message' => "Application status updated to {$status}."]);
 }
 
 jsonResponse(['success' => false, 'message' => 'Method not supported.'], 405);
